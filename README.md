@@ -4,9 +4,55 @@
 
 A voice-first attendance and salary diary for domestic workers who work in multiple homes. Built by **Challa Smile Sofia** for the **Scaler × Wispr Flow hackathon**.
 
-[Open the live app](https://sofia2200031904.github.io/HISAABSAKHI-SCALER-FLOW-HACKTHON-26-/) · [View deployment runs](https://github.com/Sofia2200031904/HISAABSAKHI-SCALER-FLOW-HACKTHON-26-/actions) · [Authentication setup](SETUP_AUTH.md)
+[Open the live app](https://hisaabsakhi-smile-sofia.auralbrush256.chatgpt.site) · [View deployment runs](https://github.com/Sofia2200031904/HISAABSAKHI-SCALER-FLOW-HACKTHON-26-/actions) · [Authentication setup](SETUP_AUTH.md)
 
 > **Demo status:** Use **Continue as guest**. Verified email/mobile login requires Supabase configuration. Telugu phrase parsing is tested, but live speech recognition and spoken playback depend on the browser, network, and available voices. The language menu does not guarantee audio support for every listed language.
+
+## Hackathon submission
+
+**Event:** Scaler × Wispr Flow — Build for Bharat, Round 2.  
+**Project:** HisaabSakhi.  
+**Recommended theme:** Livelihoods and small business.
+
+The supplied submission brief asks for one working voice-first flow for India. It requires three items; a live link is optional. The project targets recording household work and payments by voice, reviewing the interpretation, and updating a personal ledger.
+
+| Submission item | Link / instructions | Status |
+| --- | --- | --- |
+| 1. Code on GitHub | [Public repository](https://github.com/Sofia2200031904/HISAABSAKHI-SCALER-FLOW-HACKTHON-26-) · [Dockerfile](Dockerfile) · [Compose setup](docker-compose.yml) | Available; Docker execution still needs verification on a Docker-enabled machine. |
+| 2. YouTube demo | **Pending — recording and YouTube URL not yet provided.** Show the product working in **3 minutes or less**. | Pending |
+| 3. Pitch deck PDF | **Pending — PDF and link not yet provided.** Maximum **10 MB**. Cover the problem, users, dependencies, and launch plan in readable text. | Pending |
+| 4. Live link | [Open HisaabSakhi](https://hisaabsakhi-smile-sofia.auralbrush256.chatgpt.site) — public, non-GitHub hosting. Use **Continue as guest**. | Available |
+
+### One-command startup for reviewers
+
+After cloning this repository, with Docker Desktop running:
+
+```sh
+docker compose up --build
+```
+
+Open **http://localhost:3000**. Guest mode starts without secret keys. Browser microphone permission and a working recognition service are needed for live dictation; typing remains available. Email/mobile OTP is optional and not configured in the demo.
+
+### Planned demo outline (under 3 minutes)
+
+- **0:00–0:25:** Explain the worker's problem and show guest access and a house.
+- **0:25–1:15:** Demonstrate an actual spoken entry, review the recognized facts, and save.
+- **1:15–1:55:** Add leave days and a payment; show updated totals and the balance.
+- **1:55–2:30:** Show the calendar, original activity, and a correction.
+- **2:30–2:55:** Explain dependencies, current speech limitations, and the first pilot plan.
+
+Record the real working flow. A typed fallback should be labelled as typed, not presented as successful speech recognition.
+
+### Planned pitch PDF content
+
+1. **Problem:** Informal attendance/payment records across several households make month-end reconciliation difficult.
+2. **Users:** Domestic workers managing monthly salaries, leave, advances, and payments across homes.
+3. **Solution and core flow:** Speak → review → confirm → record → inspect balance and history.
+4. **Dependencies and current limits:** Browser recognition, microphone access, installed playback voices, local storage; optional Supabase for authentication/activity backup. Reliable all-language audio and full account sync are not implemented.
+5. **Launch plan:** Recruit a small consenting pilot group with a local worker/community organization; test supported phrases on their devices; compare ledger calculations against agreed household records; refine language handling and leave rules before expanding. This is a proposed plan, not a completed partnership or pilot.
+6. **Validation measures:** Entry completion rate, corrections needed, time to record, balance accuracy, and user understanding. No measured results are claimed yet.
+
+**Submission is not complete until the YouTube URL and pitch PDF are added.** The supplied form says submission is allowed only once and links must remain public and working through 2 December. Confirm the current deadline in the dashboard; the screenshots show conflicting open/closed indicators. This README update does not submit the hackathon form.
 
 ## Contents
 
@@ -68,7 +114,7 @@ The prototype focuses on monthly salary arrangements with a fixed leave-deductio
 
 ## Using the app
 
-1. Open the [live website](https://sofia2200031904.github.io/HISAABSAKHI-SCALER-FLOW-HACKTHON-26-/) and choose **Continue as guest**.
+1. Open the [live website](https://hisaabsakhi-smile-sofia.auralbrush256.chatgpt.site) and choose **Continue as guest**.
 2. Select an interface language, then add a house or load the labelled demo records.
 3. Enter the owner's name and monthly salary. Flat number and address are optional.
 4. On Home, select a house if you do not want to name it in every sentence. Select an entry date for historical records.
@@ -272,9 +318,11 @@ The default parser needs no paid API key. A legacy optional adapter exists in `s
 
 ## Deployment
 
-### Public GitHub Pages app
+### Primary public live app
 
-**https://sofia2200031904.github.io/HISAABSAKHI-SCALER-FLOW-HACKTHON-26-/**
+**https://hisaabsakhi-smile-sofia.auralbrush256.chatgpt.site**
+
+The primary submission link is hosted on ChatGPT Sites, not github.io. GitHub remains the source repository. A secondary GitHub Pages deployment remains configured as a backup.
 
 The workflow in [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) runs on pushes to `main` or manual dispatch:
 
@@ -286,7 +334,7 @@ The workflow in [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) r
 
 GitHub Pages must use **GitHub Actions** as its publishing source. If this repository is renamed or forked under a different name, update the workflow's `--base` path and the links in this README.
 
-A separate ChatGPT Sites deployment also exists at `https://hisaabsakhi-smile-sofia.auralbrush256.chatgpt.site`, with owner-only access at the time of documentation. GitHub pushes update GitHub Pages; they do not automatically update that separate deployment. `.openai/hosting.json` describes the separate Sites project and is not required by GitHub Pages.
+The primary ChatGPT Sites deployment at `https://hisaabsakhi-smile-sofia.auralbrush256.chatgpt.site` is public. GitHub pushes update GitHub Pages; they do not automatically update that separate deployment. `.openai/hosting.json` describes the primary Sites project and is not required by GitHub Pages.
 
 ## Testing
 
