@@ -1,0 +1,282 @@
+import { languages, uiLanguage, languageInfo } from './languages.js';
+export { languages };
+
+const en = {
+  tagline: 'Your work. Your words. Your record.',
+  chooseLanguage: 'Choose your language',
+  languageHelp: 'Speak comfortably. We will listen.',
+  setupTitle: 'Let’s add your houses',
+  setupHelp: 'Say a house name and monthly salary. “Flat 204, 3000 rupees.”',
+  houseName: 'House name',
+  salary: 'Monthly salary',
+  addHouse: 'Add house',
+  demo: 'Load demo data',
+  demoLabel: 'Demo diary',
+  demoConfirm: 'Add sample houses and records to this diary?',
+  continue: 'Open my diary',
+  houses: 'My houses',
+  manage: 'Add houses',
+  hold: 'Hold to speak',
+  listening: 'Listening… release when done',
+  keyboardMic: 'Hold Space or Enter to speak',
+  speakDay: 'How was your workday?',
+  example: '“Flat 204 worked, Reddy garu leave.”',
+  typeInstead: 'Type instead',
+  transcript: 'Your words',
+  understand: 'Review entry',
+  working: 'Understanding…',
+  confirmTitle: 'Did I hear you right?',
+  yes: 'Yes, save',
+  retry: 'Say again',
+  cancel: 'Cancel',
+  worked: 'Worked',
+  days: 'Days worked',
+  leave: 'Leave',
+  leaves: 'Leaves',
+  advance: 'Advance',
+  advances: 'Advances',
+  due: 'Estimated amount due',
+  monthly: 'This month',
+  share: 'Share on WhatsApp',
+  history: 'Diary history',
+  empty: 'Your diary starts with your first spoken entry.',
+  corrected: 'Corrected',
+  correct: 'Correct entry',
+  correction: 'Correction — original record will be kept',
+  correctionHelp: 'Say the full replacement entry, including the correct advance amount.',
+  saved: 'Saved in your diary',
+  hear: 'Hear again',
+  unclear: 'Which house?',
+  unclearHelp: 'Choose the house for these words, then review before saving.',
+  missingAmount: 'How much advance? Say the house and amount again.',
+  conflict: 'I heard both work and leave for one house. Please say it again.',
+  tooShort: 'I couldn’t hear clearly, please say it again.',
+  notUnderstood: 'Please say a house name and whether you worked, took leave, or received an advance.',
+  chrome: 'Please open in Chrome. You can type below instead.',
+  permission: 'Microphone blocked. Open the site controls beside the address bar, allow Microphone, then reload.',
+  speechError: 'Speech recognition is unavailable. Check your connection or type below.',
+  largeAmount: 'This advance is higher than the monthly salary. Please check each digit before confirming.',
+  storageError: 'Your diary could not be saved. Browser storage may be full or blocked. Keep this page open and try again.',
+  loadError: 'Saved diary could not be read. Existing storage has been preserved. Please use a different browser profile for a new diary.',
+  setupError: 'Please provide a house name and a monthly salary greater than zero.',
+  duplicate: 'That house name is already in your diary.',
+  rule: 'Estimate: monthly salary − (salary ÷ 30 × leaves) − advances. Every recorded leave is deducted. Check this rule with each household.',
+  calculation: 'How this is calculated',
+  deduction: 'Leave deduction',
+  close: 'Close',
+  answer: '{house}: estimated amount due is {amount}.',
+  confirmSpoken: '{house}: {status}, advance {amount}.',
+  confirmEnd: 'Is that correct? Say yes to save or no to try again.',
+  noVoice: 'A voice for this language is not installed. Read-back may use your device’s default voice.',
+  changeLanguage: 'Change language',
+  local: 'Saved on this device',
+  newEntry: 'New entry',
+  setupReview: 'Check the house and salary, then tap Add house.',
+  sameDay: 'An attendance entry already exists for this house and date. Use Correct entry in history to change it, or confirm if this is an additional advance.',
+  confirmVoice: 'Hold and say “yes” or “no”',
+  noEntries: 'No entries this month',
+  selectedDate: 'Date',
+};
+
+const hi = {
+  tagline: 'आपका काम। आपकी आवाज़। आपका हिसाब।',
+  chooseLanguage: 'अपनी भाषा चुनें',
+  languageHelp: 'आराम से बोलिए। हम सुनेंगे।',
+  setupTitle: 'अपने काम के घर जोड़ें',
+  setupHelp: 'घर का नाम और महीने की तनख्वाह बोलें। “फ्लैट 204, 3000 रुपये।”',
+  houseName: 'घर का नाम',
+  salary: 'महीने की तनख्वाह',
+  addHouse: 'घर जोड़ें',
+  demo: 'नमूना डेटा देखें',
+  demoLabel: 'नमूना डायरी',
+  demoConfirm: 'इस डायरी में नमूना घर और हिसाब जोड़ें?',
+  continue: 'मेरी डायरी खोलें',
+  houses: 'मेरे घर',
+  manage: 'घर जोड़ें',
+  hold: 'दबाकर बोलें',
+  listening: 'सुन रहे हैं… बोलकर छोड़ें',
+  keyboardMic: 'बोलने के लिए Space या Enter दबाए रखें',
+  speakDay: 'आज काम कैसा रहा?',
+  example: '“फ्लैट 204 काम किया, रेड्डी छुट्टी।”',
+  typeInstead: 'लिखकर बताएँ',
+  transcript: 'आपकी बात',
+  understand: 'हिसाब जाँचें',
+  working: 'समझ रहे हैं…',
+  confirmTitle: 'क्या मैंने सही सुना?',
+  yes: 'हाँ, सेव करें',
+  retry: 'फिर से बोलें',
+  cancel: 'रद्द करें',
+  worked: 'काम किया',
+  days: 'काम के दिन',
+  leave: 'छुट्टी',
+  leaves: 'छुट्टियाँ',
+  advance: 'अग्रिम',
+  advances: 'अग्रिम रकम',
+  due: 'अनुमानित बाकी रकम',
+  monthly: 'इस महीने',
+  share: 'WhatsApp पर भेजें',
+  history: 'डायरी का हिसाब',
+  empty: 'बोलकर अपनी पहली एंट्री जोड़ें।',
+  corrected: 'सुधारा गया',
+  correct: 'हिसाब सुधारें',
+  correction: 'सुधार — पुराना रिकॉर्ड रहेगा',
+  correctionHelp: 'सही अग्रिम रकम सहित पूरी नई एंट्री बोलें।',
+  saved: 'आपकी डायरी में सेव हुआ',
+  hear: 'फिर सुनें',
+  unclear: 'किस घर में?',
+  unclearHelp: 'इस बात के लिए घर चुनें। सेव करने से पहले जाँचें।',
+  missingAmount: 'कितना अग्रिम मिला? घर और रकम फिर बोलें।',
+  conflict: 'एक घर में काम और छुट्टी दोनों सुना। फिर बोलें।',
+  tooShort: 'ठीक से सुनाई नहीं दिया, फिर से बोलिए।',
+  notUnderstood: 'घर का नाम और काम, छुट्टी या अग्रिम रकम बोलें।',
+  chrome: 'कृपया Chrome में खोलें। नीचे लिख भी सकते हैं।',
+  permission: 'माइक बंद है। एड्रेस बार के पास साइट सेटिंग में Microphone अनुमति दें और पेज फिर खोलें।',
+  speechError: 'आवाज़ नहीं मिल रही। इंटरनेट जाँचें या नीचे लिखें।',
+  largeAmount: 'अग्रिम महीने की तनख्वाह से ज़्यादा है। हर अंक जाँचकर पुष्टि करें।',
+  storageError: 'डायरी सेव नहीं हुई। ब्राउज़र स्टोरेज भरा या बंद हो सकता है। पेज खुला रखें और फिर कोशिश करें।',
+  loadError: 'पुरानी डायरी पढ़ नहीं पाए। डेटा बदला नहीं गया। नई डायरी के लिए दूसरा ब्राउज़र प्रोफ़ाइल इस्तेमाल करें।',
+  setupError: 'घर का नाम और शून्य से अधिक तनख्वाह बताएँ।',
+  duplicate: 'यह घर पहले से जुड़ा है।',
+  rule: 'अनुमान: तनख्वाह − (तनख्वाह ÷ 30 × छुट्टियाँ) − अग्रिम। हर दर्ज छुट्टी कटती है। हर घर से यह नियम जाँच लें।',
+  calculation: 'रकम कैसे निकली',
+  deduction: 'छुट्टी की कटौती',
+  close: 'बंद करें',
+  answer: '{house}: अनुमानित बाकी रकम {amount} है।',
+  confirmSpoken: '{house}: {status}, अग्रिम {amount}।',
+  confirmEnd: 'सही है? सेव करने के लिए हाँ, दोबारा बोलने के लिए नहीं कहें।',
+  noVoice: 'इस भाषा की आवाज़ इंस्टॉल नहीं है। डिवाइस की दूसरी आवाज़ इस्तेमाल हो सकती है।',
+  changeLanguage: 'भाषा बदलें',
+  local: 'इस डिवाइस में सेव',
+  newEntry: 'नई एंट्री',
+  setupReview: 'घर और तनख्वाह जाँचकर घर जोड़ें दबाएँ।',
+  sameDay: 'इस तारीख की हाज़िरी पहले से है। बदलने के लिए इतिहास में सुधारें चुनें। अतिरिक्त अग्रिम हो तो पुष्टि करें।',
+  confirmVoice: 'दबाकर “हाँ” या “नहीं” बोलें',
+  noEntries: 'इस महीने कोई एंट्री नहीं',
+  selectedDate: 'तारीख',
+};
+
+const te = {
+  tagline: 'మీ పని. మీ మాట. మీ లెక్క.',
+  chooseLanguage: 'మీ భాషను ఎంచుకోండి',
+  languageHelp: 'మీ భాషలో మాట్లాడండి. మేము వింటాం.',
+  setupTitle: 'మీరు పనిచేసే ఇళ్లను చేర్చండి',
+  setupHelp: 'ఇంటి పేరు, నెల జీతం చెప్పండి. “ఫ్లాట్ 204, 3000 రూపాయలు.”',
+  houseName: 'ఇంటి పేరు',
+  salary: 'నెల జీతం',
+  addHouse: 'ఇల్లు చేర్చండి',
+  demo: 'నమూనా డేటా చూడండి',
+  demoLabel: 'నమూనా డైరీ',
+  demoConfirm: 'ఈ డైరీలో నమూనా ఇళ్లు, లెక్కలు చేర్చాలా?',
+  continue: 'నా డైరీ తెరవండి',
+  houses: 'నా ఇళ్లు',
+  manage: 'ఇళ్లు చేర్చండి',
+  hold: 'నొక్కి మాట్లాడండి',
+  listening: 'వింటున్నాం… మాట్లాడాక వదలండి',
+  keyboardMic: 'మాట్లాడటానికి Space లేదా Enter నొక్కి ఉంచండి',
+  speakDay: 'ఈ రోజు పని ఎలా జరిగింది?',
+  example: '“ఫ్లాట్ 204 పని చేశాను, రెడ్డి గారు సెలవు.”',
+  typeInstead: 'టైప్ చేయండి',
+  transcript: 'మీ మాటలు',
+  understand: 'లెక్క చూడండి',
+  working: 'అర్థం చేసుకుంటున్నాం…',
+  confirmTitle: 'నేను విన్నది సరైనదేనా?',
+  yes: 'అవును, సేవ్ చేయండి',
+  retry: 'మళ్లీ చెప్పండి',
+  cancel: 'వద్దు',
+  worked: 'పని చేశారు',
+  days: 'పని రోజులు',
+  leave: 'సెలవు',
+  leaves: 'సెలవులు',
+  advance: 'అడ్వాన్స్',
+  advances: 'అడ్వాన్స్ మొత్తం',
+  due: 'అంచనా రావాల్సిన మొత్తం',
+  monthly: 'ఈ నెల',
+  share: 'WhatsAppలో పంపండి',
+  history: 'డైరీ లెక్కలు',
+  empty: 'మాట్లాడి మీ మొదటి లెక్క చేర్చండి.',
+  corrected: 'సవరించారు',
+  correct: 'లెక్క సవరించండి',
+  correction: 'సవరణ — పాత లెక్క అలాగే ఉంటుంది',
+  correctionHelp: 'సరైన అడ్వాన్స్ మొత్తంతో పూర్తి కొత్త లెక్క చెప్పండి.',
+  saved: 'మీ డైరీలో సేవ్ అయింది',
+  hear: 'మళ్లీ వినండి',
+  unclear: 'ఏ ఇంట్లో?',
+  unclearHelp: 'ఈ మాటలకు ఇంటిని ఎంచుకోండి. సేవ్ చేసే ముందు చూడండి.',
+  missingAmount: 'ఎంత అడ్వాన్స్? ఇంటి పేరు, మొత్తం మళ్లీ చెప్పండి.',
+  conflict: 'ఒకే ఇంటికి పని, సెలవు రెండూ విన్నాను. మళ్లీ చెప్పండి.',
+  tooShort: 'సరిగా వినపడలేదు, మళ్లీ చెప్పండి.',
+  notUnderstood: 'ఇంటి పేరు, పని, సెలవు లేదా అడ్వాన్స్ చెప్పండి.',
+  chrome: 'దయచేసి Chromeలో తెరవండి. కింద టైప్ చేయవచ్చు.',
+  permission: 'మైక్ అనుమతి లేదు. అడ్రస్ బార్ పక్కన సైట్ సెట్టింగ్స్‌లో Microphone అనుమతి ఇచ్చి పేజీ మళ్లీ తెరవండి.',
+  speechError: 'మాటలు వినపడటం లేదు. ఇంటర్నెట్ చూడండి లేదా టైప్ చేయండి.',
+  largeAmount: 'అడ్వాన్స్ నెల జీతం కంటే ఎక్కువ. ప్రతి అంకె చూసి నిర్ధారించండి.',
+  storageError: 'డైరీ సేవ్ కాలేదు. బ్రౌజర్ స్టోరేజ్ నిండవచ్చు లేదా అనుమతి లేకపోవచ్చు. పేజీ తెరిచి ఉంచి మళ్లీ ప్రయత్నించండి.',
+  loadError: 'పాత డైరీ చదవలేకపోయాం. డేటా మార్చలేదు. కొత్త డైరీకి వేరే బ్రౌజర్ ప్రొఫైల్ వాడండి.',
+  setupError: 'ఇంటి పేరు, సున్నా కంటే ఎక్కువ జీతం చెప్పండి.',
+  duplicate: 'ఈ ఇల్లు ఇప్పటికే ఉంది.',
+  rule: 'అంచనా: జీతం − (జీతం ÷ 30 × సెలవులు) − అడ్వాన్స్. ప్రతి నమోదైన సెలవు తీసేస్తాం. ప్రతి ఇంటితో ఈ నియమం సరిచూసుకోండి.',
+  calculation: 'లెక్క ఎలా వచ్చింది',
+  deduction: 'సెలవు కోత',
+  close: 'మూసివేయండి',
+  answer: '{house}: అంచనా రావాల్సిన మొత్తం {amount}.',
+  confirmSpoken: '{house}: {status}, అడ్వాన్స్ {amount}.',
+  confirmEnd: 'సరైనదేనా? సేవ్ చేయడానికి అవును, మళ్లీ చెప్పడానికి కాదు అనండి.',
+  noVoice: 'ఈ భాష వాయిస్ లేదు. మీ డివైస్‌లోని వేరే వాయిస్ వినిపించవచ్చు.',
+  changeLanguage: 'భాష మార్చండి',
+  local: 'ఈ డివైస్‌లో సేవ్',
+  newEntry: 'కొత్త లెక్క',
+  setupReview: 'ఇంటి పేరు, జీతం చూసి ఇల్లు చేర్చండి నొక్కండి.',
+  sameDay: 'ఈ తేదీకి హాజరు ఉంది. మార్చాలంటే చరిత్రలో సవరించండి నొక్కండి. అదనపు అడ్వాన్స్ అయితే నిర్ధారించండి.',
+  confirmVoice: 'నొక్కి “అవును” లేదా “కాదు” చెప్పండి',
+  noEntries: 'ఈ నెల లెక్కలు లేవు',
+  selectedDate: 'తేదీ',
+};
+
+export const dictionaries = { en, hi, te };
+
+Object.assign(en, { home: 'Home', calendar: 'Calendar', languagePage: 'Languages', menu: 'Open menu', today: 'Today', previousMonth: 'Previous month', nextMonth: 'Next month', allHouses: 'All houses', noDayEntries: 'No entries on this day.', dayRecords: 'Selected day', calendarHelp: 'Choose a day to see its work, leave and advances.', languageSearch: 'Search languages', languagesHelp: 'Choose your language or a mixed-language preference.', languageLimit: 'This language is available as a voice preference. The interface and read-back use English; built-in diary understanding currently supports English, Hindi and Telugu phrases. Voice availability depends on your browser.', mixedHelp: 'The first language controls the interface and recognition. Mixed speech accuracy depends on your browser; switch the order if needed.', supported: 'Interface + diary phrases', voicePreference: 'Voice preference · English interface', selected: 'Selected', monthlyOverview: 'Month at a glance', viewCalendar: 'Open calendar', noLanguages: 'No matching languages', records: 'records' });
+Object.assign(hi, { home: 'होम', calendar: 'कैलेंडर', languagePage: 'भाषाएँ', menu: 'मेन्यू खोलें', today: 'आज', previousMonth: 'पिछला महीना', nextMonth: 'अगला महीना', allHouses: 'सभी घर', noDayEntries: 'इस दिन कोई एंट्री नहीं है।', dayRecords: 'चुना हुआ दिन', calendarHelp: 'काम, छुट्टी और अग्रिम देखने के लिए दिन चुनें।', languageSearch: 'भाषा खोजें', languagesHelp: 'अपनी भाषा या मिश्रित भाषा चुनें।', languageLimit: en.languageLimit, mixedHelp: 'पहली भाषा से इंटरफ़ेस और आवाज़ पहचान तय होती है। मिली-जुली भाषा की पहचान ब्राउज़र पर निर्भर है। ज़रूरत हो तो क्रम बदलें।', supported: 'इंटरफ़ेस और डायरी वाक्य', voicePreference: 'आवाज़ की भाषा · अंग्रेज़ी इंटरफ़ेस', selected: 'चयनित', monthlyOverview: 'महीने की झलक', viewCalendar: 'कैलेंडर खोलें', noLanguages: 'कोई भाषा नहीं मिली', records: 'एंट्री' });
+Object.assign(te, { home: 'హోమ్', calendar: 'క్యాలెండర్', languagePage: 'భాషలు', menu: 'మెనూ తెరవండి', today: 'ఈ రోజు', previousMonth: 'గత నెల', nextMonth: 'తరువాతి నెల', allHouses: 'అన్ని ఇళ్లు', noDayEntries: 'ఈ రోజు లెక్కలు లేవు.', dayRecords: 'ఎంచుకున్న రోజు', calendarHelp: 'పని, సెలవు, అడ్వాన్స్ చూడటానికి రోజును ఎంచుకోండి.', languageSearch: 'భాష వెతకండి', languagesHelp: 'మీ భాష లేదా మిశ్రమ భాష ఎంచుకోండి.', languageLimit: en.languageLimit, mixedHelp: 'మొదటి భాష ఇంటర్‌ఫేస్, మాటల గుర్తింపుకు వాడతాం. మిశ్రమ మాటల గుర్తింపు బ్రౌజర్‌పై ఆధారపడుతుంది. అవసరమైతే క్రమం మార్చండి.', supported: 'ఇంటర్‌ఫేస్ + డైరీ మాటలు', voicePreference: 'మాటల భాష · ఇంగ్లీష్ ఇంటర్‌ఫేస్', selected: 'ఎంచుకున్నారు', monthlyOverview: 'నెల లెక్కలు', viewCalendar: 'క్యాలెండర్ తెరవండి', noLanguages: 'భాష దొరకలేదు', records: 'లెక్కలు' });
+
+export function t(language, key, values = {}) {
+  let result = dictionaries[uiLanguage(language)]?.[key] || en[key] || key;
+  Object.entries(values).forEach(([name, value]) => {
+    result = result.replaceAll(`{${name}}`, String(value));
+  });
+  return result;
+}
+
+Object.assign(en, { activities: 'Activities', activityHelp: 'Original inputs and every recorded change are kept here. This page has no edit or delete controls.', showDrafts: 'Show every typing change', noActivities: 'No activity recorded yet.', event_draft: 'Typing change', event_input: 'Original input', event_confirmed: 'Confirmed record', event_retry: 'Retried input', event_house: 'House added', event_demo: 'Demo records loaded', event_language: 'Language changed', tapRecord: 'Tap to start recording', recordingNow: 'Recording… tap stop when finished', paused: 'Recording paused', pauseRecord: 'Pause / hold', resumeRecord: 'Resume', stopRecord: 'Stop & review', audioUnavailable: 'Audio recording is unavailable. The transcript will still be kept.', audioSaveError: 'The audio could not be saved. The original transcript is kept.', voiceUnavailable: 'A matching voice or read-back translation is unavailable on this device. Install a voice for your selected language or choose another language; no English voice will be substituted.', addCorrection: 'Add a correction', logout: 'Sign out', guest: 'Guest', verified: 'Verified account', chooseSpeech: 'Spoken language', contextHouse: 'House for this entry', autoHouse: 'Detect house from my words', confirmVoice: 'Tap the mic and say “yes” or “no”' });
+Object.assign(hi, { activities: 'गतिविधियाँ', activityHelp: 'मूल बातें और हर दर्ज बदलाव यहाँ सुरक्षित हैं। यहाँ बदलने या मिटाने का विकल्प नहीं है।', showDrafts: 'टाइपिंग का हर बदलाव दिखाएँ', noActivities: 'अभी कोई गतिविधि नहीं है।', event_draft: 'टाइपिंग बदलाव', event_input: 'मूल बात', event_confirmed: 'पुष्टि किया गया रिकॉर्ड', event_retry: 'दोबारा कही बात', event_house: 'घर जोड़ा', event_demo: 'नमूना रिकॉर्ड', event_language: 'भाषा बदली', tapRecord: 'रिकॉर्डिंग शुरू करने के लिए दबाएँ', recordingNow: 'रिकॉर्डिंग जारी है… पूरा होने पर रोकें', paused: 'रिकॉर्डिंग रुकी है', pauseRecord: 'विराम / होल्ड', resumeRecord: 'जारी रखें', stopRecord: 'रोकें और जाँचें', audioUnavailable: 'ऑडियो रिकॉर्ड नहीं हो रहा। लिखी हुई बात सुरक्षित रहेगी।', audioSaveError: 'ऑडियो सेव नहीं हुआ। मूल लिखी हुई बात सुरक्षित है।', voiceUnavailable: 'इस डिवाइस पर चुनी भाषा की आवाज़ या अनुवाद उपलब्ध नहीं है। उस भाषा की आवाज़ इंस्टॉल करें या दूसरी भाषा चुनें।', addCorrection: 'नया सुधार जोड़ें', logout: 'साइन आउट', guest: 'अतिथि', verified: 'सत्यापित खाता', chooseSpeech: 'बोलने की भाषा', contextHouse: 'इस एंट्री का घर', autoHouse: 'मेरी बात से घर पहचानें', confirmVoice: 'माइक दबाकर “हाँ” या “नहीं” कहें' });
+Object.assign(te, { activities: 'కార్యకలాపాలు', activityHelp: 'అసలు మాటలు, నమోదైన ప్రతి మార్పు ఇక్కడ ఉంటాయి. ఇక్కడ మార్చడం లేదా తొలగించడం సాధ్యం కాదు.', showDrafts: 'టైపింగ్‌లో ప్రతి మార్పు చూపండి', noActivities: 'ఇంకా కార్యకలాపాలు లేవు.', event_draft: 'టైపింగ్ మార్పు', event_input: 'అసలు మాటలు', event_confirmed: 'నిర్ధారించిన లెక్క', event_retry: 'మళ్లీ చెప్పిన మాటలు', event_house: 'ఇల్లు చేర్చారు', event_demo: 'నమూనా లెక్కలు', event_language: 'భాష మార్చారు', tapRecord: 'రికార్డింగ్ మొదలుపెట్టడానికి నొక్కండి', recordingNow: 'రికార్డింగ్ జరుగుతోంది… పూర్తయ్యాక ఆపండి', paused: 'రికార్డింగ్ ఆగింది', pauseRecord: 'విరామం / హోల్డ్', resumeRecord: 'కొనసాగించండి', stopRecord: 'ఆపి లెక్క చూడండి', audioUnavailable: 'ఆడియో రికార్డింగ్ అందుబాటులో లేదు. మాటలు టెక్స్ట్‌గా ఉంటాయి.', audioSaveError: 'ఆడియో సేవ్ కాలేదు. అసలు మాటలు టెక్స్ట్‌గా ఉన్నాయి.', voiceUnavailable: 'ఈ డివైస్‌లో ఎంచుకున్న భాష వాయిస్ లేదా అనువాదం లేదు. ఆ భాష వాయిస్ ఇన్‌స్టాల్ చేయండి లేదా మరో భాష ఎంచుకోండి.', addCorrection: 'కొత్త సవరణ చేర్చండి', logout: 'సైన్ అవుట్', guest: 'అతిథి', verified: 'ధృవీకరించిన ఖాతా', chooseSpeech: 'మాట్లాడే భాష', contextHouse: 'ఈ లెక్కకు ఇల్లు', autoHouse: 'నా మాటలతో ఇల్లు గుర్తించండి', confirmVoice: 'మైక్ నొక్కి “అవును” లేదా “కాదు” చెప్పండి' });
+
+export function locale(language) {
+  return languageInfo(language).locale;
+}
+
+Object.assign(en, { ownerName: 'House owner name', flatNumber: 'Flat number (optional)', houseAddress: 'House address (optional)', entryDate: 'Entry date (blank = spoken date or today)' });
+Object.assign(te, { ownerName: 'ఇంటి యజమాని పేరు', flatNumber: 'ఫ్లాట్ నంబర్ (ఐచ్ఛికం)', houseAddress: 'ఇంటి చిరునామా (ఐచ్ఛికం)', entryDate: 'లెక్క తేదీ (ఖాళీ = చెప్పిన తేదీ లేదా ఈరోజు)' });
+Object.assign(hi, { ownerName: 'घर के मालिक का नाम', flatNumber: 'फ्लैट नंबर (वैकल्पिक)', houseAddress: 'घर का पता (वैकल्पिक)', entryDate: 'एंट्री की तारीख (खाली = बोली तारीख या आज)' });
+
+Object.assign(en, {
+recognitionOffline: 'Speech-to-text is unavailable in this browser. Try opening localhost:3000 in Google Chrome.',
+recognitionNetwork: 'The browser could not reach its speech-to-text service. Try Google Chrome with an internet connection.',
+microphoneMissing: 'No microphone audio could be captured. Check the selected microphone and its permissions.',
+recordingOnly: 'Audio capture continues. Pause or stop when finished; automatic text is unavailable.',
+recordingPreview: 'Listen to your recording',
+audioOnlySaved: 'Your recording was saved in Activities, but speech-to-text failed. No attendance or money was changed. You can type the entry below.'
+});
+Object.assign(te, { recognitionOffline: 'ఈ బ్రౌజర్‌లో మాటలను టెక్స్ట్‌గా మార్చడం అందుబాటులో లేదు. Google Chromeలో తెరవండి.', recognitionNetwork: 'మాటలను టెక్స్ట్‌గా మార్చే సేవకు కనెక్ట్ కాలేదు. ఇంటర్నెట్‌తో Google Chromeలో ప్రయత్నించండి.', microphoneMissing: 'మైక్రోఫోన్ మరియు అనుమతులు తనిఖీ చేయండి.', recordingOnly: 'ఆడియో రికార్డింగ్ కొనసాగుతోంది. పూర్తయ్యాక ఆపండి; టెక్స్ట్ అందుబాటులో లేదు.', recordingPreview: 'మీ రికార్డింగ్ వినండి', audioOnlySaved: 'రికార్డింగ్ కార్యకలాపాల్లో సేవ్ అయింది. టెక్స్ట్ రాలేదు. లెక్కలు మార్చలేదు. కింద టైప్ చేయండి.' });
+Object.assign(hi, { recognitionOffline: 'इस ब्राउज़र में आवाज़ से टेक्स्ट उपलब्ध नहीं है। Google Chrome में खोलें।', recognitionNetwork: 'आवाज़ से टेक्स्ट सेवा से संपर्क नहीं हुआ। इंटरनेट के साथ Google Chrome में कोशिश करें।', microphoneMissing: 'माइक्रोफ़ोन और उसकी अनुमति जाँचें।', recordingOnly: 'ऑडियो रिकॉर्डिंग जारी है। पूरा होने पर रोकें; टेक्स्ट उपलब्ध नहीं है।', recordingPreview: 'अपनी रिकॉर्डिंग सुनें', audioOnlySaved: 'रिकॉर्डिंग गतिविधियों में सेव है, लेकिन टेक्स्ट नहीं बना। हिसाब नहीं बदला। नीचे लिख सकते हैं।' });
+
+Object.assign(en, { houseRequired: 'Enter an owner name and a monthly salary greater than ₹0 (maximum ₹1,00,00,000). Flat number and address are optional.', houseAdded: 'House added. Add another or open your diary.' });
+Object.assign(te, { houseRequired: 'యజమాని పేరు, ₹0 కంటే ఎక్కువ నెల జీతం నమోదు చేయండి (గరిష్ఠం ₹1,00,00,000). ఫ్లాట్ నంబర్, చిరునామా ఐచ్ఛికం.', houseAdded: 'ఇల్లు చేర్చారు. మరో ఇల్లు చేర్చండి లేదా డైరీ తెరవండి.' });
+Object.assign(hi, { houseRequired: 'मालिक का नाम और ₹0 से अधिक मासिक वेतन भरें (अधिकतम ₹1,00,00,000)। फ्लैट और पता वैकल्पिक हैं।', houseAdded: 'घर जुड़ गया। दूसरा घर जोड़ें या डायरी खोलें।' });
+
+Object.assign(en, { noVoice: 'No matching voice is available in this browser. Read-aloud is unavailable for this language.', voiceDetected: 'Browser voice detected · translation support also required', voiceNotDetected: 'No browser voice detected · read-aloud unavailable' });
+Object.assign(te, { noVoice: 'ఈ బ్రౌజర్‌లో ఈ భాష వాయిస్ లేదు. చదివి వినిపించడం అందుబాటులో లేదు.', voiceDetected: 'బ్రౌజర్ వాయిస్ ఉంది · అనువాదం కూడా అవసరం', voiceNotDetected: 'బ్రౌజర్ వాయిస్ లేదు · చదివి వినిపించలేము' });
+Object.assign(hi, { noVoice: 'इस ब्राउज़र में इस भाषा की आवाज़ उपलब्ध नहीं है। पढ़कर सुनाना उपलब्ध नहीं है।', voiceDetected: 'ब्राउज़र आवाज़ मिली · अनुवाद भी ज़रूरी है', voiceNotDetected: 'ब्राउज़र आवाज़ नहीं मिली · पढ़कर सुनाना उपलब्ध नहीं' });
+
+Object.assign(en, { payment: 'Payment', salaryReceived: 'Salary received', totalReceived: 'Total received (including advances)', total: 'New totals', invalidDays: 'Enter a whole number of days from 1 to 31.', rule: 'Estimated due = monthly salary − (salary ÷ 30 × leave days) − advances − salary received. Counted days are added to existing totals. Confirm the leave policy with each household.' });
+Object.assign(te, { payment: 'చెల్లింపు', salaryReceived: 'అందుకున్న జీతం', totalReceived: 'మొత్తం అందుకున్నది (అడ్వాన్స్‌తో)', total: 'కొత్త మొత్తాలు', invalidDays: '1 నుండి 31 వరకు రోజుల సంఖ్య ఇవ్వండి.', rule: 'రావాల్సిన మొత్తం = నెల జీతం − (జీతం ÷ 30 × సెలవులు) − అడ్వాన్స్ − అందుకున్న జీతం. చెప్పిన రోజులు పాత మొత్తానికి కలుపుతాం.' });
+Object.assign(hi, { payment: 'भुगतान', salaryReceived: 'मिला हुआ वेतन', totalReceived: 'कुल मिला (अग्रिम सहित)', total: 'नए कुल', invalidDays: '1 से 31 तक दिनों की संख्या बताएँ।', rule: 'बाकी = मासिक वेतन − (वेतन ÷ 30 × छुट्टियाँ) − अग्रिम − मिला वेतन। बताए दिन पुराने कुल में जोड़े जाते हैं।' });
