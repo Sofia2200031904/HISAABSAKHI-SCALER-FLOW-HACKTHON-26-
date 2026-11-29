@@ -1,148 +1,368 @@
 # HisaabSakhi
 
-A voice-first work and advance diary for domestic workers, in Telugu, Hindi and English.
+**Your work. Your words. Your record.**
 
-## Deployment
+A voice-first attendance and salary diary for domestic workers who work in multiple homes. Built by **Challa Smile Sofia** for the **Scaler × Wispr Flow hackathon**.
 
-The app is deployed through ChatGPT Sites. Its current deployment has owner-only access:
-https://hisaabsakhi-smile-sofia.auralbrush256.chatgpt.site
+[Open the live app](https://sofia2200031904.github.io/HISAABSAKHI-SCALER-FLOW-HACKTHON-26-/) · [View deployment runs](https://github.com/Sofia2200031904/HISAABSAKHI-SCALER-FLOW-HACKTHON-26-/actions) · [Authentication setup](SETUP_AUTH.md)
 
-This repository contains source code, not personal diary records. Guest data stays in each browser and does not move between localhost and a deployed domain. Verified email/mobile login is not configured in the demo.
+> **Demo status:** Use **Continue as guest**. Verified email/mobile login requires Supabase configuration. Telugu phrase parsing is tested, but live speech recognition and spoken playback depend on the browser, network, and available voices. The language menu does not guarantee audio support for every listed language.
 
-## Latest app behavior
+## Contents
 
-- Houses support owner name, optional flat number and address.
-- Explicit day quantities are additive: one existing leave plus “add 2 days leave” becomes three. Salary received and advances are separate; total received includes both once.
-- A save notification names the house and updated totals. Use the date picker or a calendar correction for past dates.
-- Telugu phrase parsing is tested, but live dictation and spoken output depend on browser services and available voices. Selecting a language is not a guarantee of audio support.
+- [Why this project exists](#why-this-project-exists)
+- [Who it is for](#who-it-is-for)
+- [Features](#features)
+- [Using the app](#using-the-app)
+- [Example entries](#example-entries)
+- [Attendance and salary calculations](#attendance-and-salary-calculations)
+- [Language and audio support](#language-and-audio-support)
+- [Architecture](#architecture)
+- [Data model and privacy](#data-model-and-privacy)
+- [Run locally](#run-locally)
+- [Authentication and optional services](#authentication-and-optional-services)
+- [Deployment](#deployment)
+- [Testing](#testing)
+- [Project structure](#project-structure)
+- [Limitations and roadmap](#limitations-and-roadmap)
+- [Author and rights](#author-and-rights)
 
+## Why this project exists
 
-- Start with guest access or real Supabase email/mobile OTP sign-in. Verified login requires project configuration; see `SETUP_AUTH.md`. Guest mode remains key-free. Guest and signed-in users use separate local diary namespaces.
-- The top-right interface picker contains Telugu, Hindi and English only. The Languages page retains all 27 spoken-language preferences. House summaries and confirmation facts have translated read-back templates for 14 languages. A matching installed voice is required; missing voices/translations are reported and never silently replaced with English audio.
-- Tap the mic once to start, use Pause / hold and Resume, and Stop & review when finished. A second tap on the main mic stops. When supported, the original audio is kept in IndexedDB alongside the immutable-in-app transcript.
-- Activities shows original submissions, every textarea change (enable “Show every typing change”), confirmations and retries. There are no edit/delete controls. Calendar shows original text and recordings for each saved entry. New corrections reference old records rather than overwrite them.
-- “Flat 204 I'm not taking leave” cancels the current day's latest leave via a new correction, preserves the original advance, and restores the leave deduction. A house selector provides context for phrases without a house name. Historical changes require selecting the original entry's Add a correction action.
-- `supabase/setup.sql` supplies account-scoped, append-only activity backup rules. Browser storage is not tamper-proof, and database administrators retain control. Account audit backups do not yet provide full diary sync/restore.
+A domestic worker may clean, cook, or wash dishes in several homes each day. Each household has its own salary, leave count, and advance payments. When records are informal, remembering who paid what and which days were worked can become difficult. Month-end disagreements are harder to resolve without a consistent personal record.
 
+HisaabSakhi gives the worker a diary she controls. She can speak or type an entry, review the interpreted details, and save it against the correct house. The app brings attendance, payments, original inputs, and estimated balances together.
 
-## Navigation, calendar and language preferences
+Voice matters because navigating forms between jobs may be inconvenient, especially for users who are more comfortable speaking than typing. Confirmation and a text fallback keep the workflow usable when recognition makes a mistake.
 
-The left menu opens Home, Calendar, My Houses and Languages. It stays visible in wide Laptop view and opens from the menu button on narrow screens. Calendar replaces the full diary list: move between months, filter by house, and tap a date to inspect or correct that day's records. Green, amber and blue markers show work, leave and advances. Corrections retain the original record.
+This is a **personal record and estimate**, not independently verified proof of attendance, an employer-approved payroll system, or a payment-transfer service. The intended benefit is clearer records and easier month-end conversations; real-world impact has not yet been measured in a user study.
 
-The Languages page includes the [22 scheduled Indian languages](https://www.mha.gov.in/sites/default/files/Eighth_Schedule.pdf), English, Telugu–English, English–Telugu, Hindi–English and English–Hindi. These are 27 spoken-language preferences, not a claim to cover every language spoken in India. The top-right picker controls the English/Hindi/Telugu interface and resets the spoken preference to that language. Languages can then choose a different spoken preference without changing the interface. Full diary parsing remains English/Hindi/Telugu; translated house summaries cover 14 languages. Mixed preferences use the first language for recognition; the [browser recognition API takes a single language](https://developer.mozilla.org/en-US/docs/Web/API/SpeechRecognition/lang), so reliable automatic switching is not promised.
+## Who it is for
 
-## The problem
+- Domestic workers managing work across multiple households.
+- Users who prefer Telugu, Hindi, or English interfaces.
+- People who want a simple house-by-house record of work, leave, advances, and salary received.
 
-A worker visiting several homes needs her own consistent record of attendance, leave and advances. Typing between jobs can be difficult. HisaabSakhi turns short spoken entries into a personal diary, reads them back, and saves only after confirmation. It is a personal record and estimated balance, not independently verified proof of work.
+The prototype focuses on monthly salary arrangements with a fixed leave-deduction rule. Other employment arrangements need additional modelling.
 
-## Run with Docker
+## Features
 
-Install Docker Desktop (with Linux containers) and run from this folder:
+| Area | Current implementation |
+| --- | --- |
+| Guest access | Start without creating an account; records stay in the browser. |
+| Verified login | Email and phone OTP forms with an optional Supabase integration; configuration required. |
+| House management | Owner name, optional flat number/address, and monthly salary. |
+| Voice entry | Tap to record, pause/hold, resume, and stop for review. |
+| Text entry | Type entries when speaking is inconvenient or recognition is unavailable. |
+| Review before saving | Confirm the house, date, attendance, and amounts before ledger changes apply. |
+| Attendance | Daily work/leave entries and explicitly counted additions such as “2 days leave.” |
+| Payments | Separate advances and salary received; combined total received. |
+| Corrections | New records supersede old records; original history remains visible. |
+| Calendar | Browse months and inspect entries by date and house. |
+| Activities | Read-only app view of original input, confirmed entries, retries, and recorded changes. |
+| Audio history | Original recordings stored when microphone capture and browser storage succeed. |
+| Read-aloud | House and entry summaries where a matching voice and translation exist. |
+| Save notifications | House-specific details and updated attendance/balance totals. |
+| WhatsApp sharing | Opens a prepared summary; the user chooses the recipient and sends it. |
+| Device previews | Mobile, tablet, and laptop layout widths, constrained by the current window. |
+
+## Using the app
+
+1. Open the [live website](https://sofia2200031904.github.io/HISAABSAKHI-SCALER-FLOW-HACKTHON-26-/) and choose **Continue as guest**.
+2. Select an interface language, then add a house or load the labelled demo records.
+3. Enter the owner's name and monthly salary. Flat number and address are optional.
+4. On Home, select a house if you do not want to name it in every sentence. Select an entry date for historical records.
+5. Tap the microphone, speak, and choose **Stop & review**, or use **Type instead**.
+6. Check the interpreted facts. Choose **Yes, save** or retry if anything is wrong.
+7. Review the save notification, house balance, Calendar, and Activities.
+8. To replace a saved record, open its calendar history and choose **Add a correction**.
+
+A clear house name should resolve the house without another house-selection question. The final confirmation is still intentional: recognizing a house is not permission to save an incorrect amount.
+
+### Quick demonstration
+
+Use the demo diary, then enter “Flat 204 add 2 days leave.” Review the quantity and save. The new quantity adds to the existing leave count. Next enter “Flat 204 salary credited 1000” and observe the received amount and remaining balance. Open Calendar to inspect the original input, then demonstrate a correction and the preserved history.
+
+## Example entries
+
+These examples can be **typed** or used as speech targets. Successful parsing of a transcript does not guarantee a browser will transcribe every spoken version accurately.
+
+| Input | Intended interpretation |
+| --- | --- |
+| `Flat no. 204 worked` | Work at Flat 204 on the selected/default date. |
+| `Flat 204 add 2 days leave` | Add two leave days to the month's existing count. |
+| `Flat 204 worked 5 days` | Add five worked days. |
+| `Flat 204 gave 500 advance` | Record a ₹500 advance. |
+| `Flat 204 salary credited 1000` | Record ₹1,000 salary received without inventing a worked day. |
+| `Flat 204 Nov 1st I didn't take leave` | Correct the matching leave on November 1 when it can be resolved. |
+| `How much does Flat 204 owe me this month?` | Show the estimated current-month balance. |
+| `ఫ్లాట్ నంబర్ 204 రెండు రోజులు సెలవు` | Two leave days for Flat 204. |
+| `ఫ్లాట్ 204 ఐదు రోజులు పని చేశాను` | Five worked days for Flat 204. |
+| `ఫ్లాట్ 204 జీతం వెయ్యి రూపాయలు వచ్చింది` | ₹1,000 salary received. |
+| `ఫ్లాట్ 204 సెలవు తీసుకోలేదు` | Leave cancellation for the applicable date. |
+| `फ्लैट 204 पांच सौ एडवांस` | ₹500 advance for Flat 204. |
+
+Use the date picker for dates that are not recognized reliably. Complex, ambiguous, or unsupported phrases should be reviewed and corrected rather than assumed correct.
+
+## Attendance and salary calculations
+
+For each house and the current local-calendar month:
+
+```text
+leave deduction = monthly salary ÷ 30 × leave days
+salary received = sum of active salary-payment entries
+advances = sum of active advance entries
+total received = advances + salary received
+estimated amount due = round(monthly salary − leave deduction − total received)
+```
+
+### Worked example
+
+| Item | Amount |
+| --- | ---: |
+| Monthly salary | ₹3,000 |
+| Existing leaves | 1 day |
+| Newly added leaves | 2 days |
+| Total leaves | 3 days |
+| Leave deduction: 3 × ₹3,000 ÷ 30 | ₹300 |
+| Advances | ₹500 |
+| Salary received separately | ₹1,000 |
+| Total received | ₹1,500 |
+| Estimated amount due | **₹1,200** |
+
+Advances are already included in total received. Do not record the same payment again as salary received, or it will be counted twice as two separate transactions.
+
+### Daily entries versus counted additions
+
+- Ordinary daily attendance counts once per house/date. The latest active daily attendance determines that day's status.
+- An explicit quantity such as “2 days leave” is an **additive batch**. One existing leave plus two added leaves becomes three, including when the batch is logged on the same entry date.
+- A counted batch is stored against its entry date; it does not assign each counted day to a separate calendar date. Use individual dated entries when exact dates matter.
+- Separate payments are summed. Re-entering a payment adds another transaction; use a correction to replace an amount.
+- Corrected records are excluded from active calculations, but remain in history. A cancellation resolves against the matching house/date and preserves money from the replaced leave record.
+- The displayed estimate uses the full monthly salary, not wages accrued to today. Negative balances remain visible.
+
+The fixed 30-day rule deducts every recorded leave. Paid leave, partial-month employment, household-specific policies, historical salary rates, and automatic prevention of overlapping batch/day counts are not implemented.
+
+## Language and audio support
+
+| Layer | Support and limits |
+| --- | --- |
+| Interface | Telugu, Hindi, English. |
+| Spoken preferences | 22 scheduled Indian languages, English, and four ordered mixed-language choices: Telugu–English, English–Telugu, Hindi–English, English–Hindi. |
+| Built-in parser | Selected English, Hindi, and Telugu phrases and number forms; not unrestricted conversation. |
+| Speech recognition | Browser Web Speech API; the selected preference sets a recognition locale such as `te-IN`. Availability and accuracy depend on the browser/service. |
+| House-summary translations | English, Telugu, Hindi, Malayalam, Tamil, Kannada, Marathi, Gujarati, Bengali, Punjabi, Urdu, Nepali, Odia, Assamese. |
+| Salary-payment read-back | Dedicated salary-received wording currently covers English, Telugu, and Hindi. |
+| Playback | Requires a matching browser voice; missing support is reported instead of silently substituting English. |
+| Mixed speech | Uses the first language as the recognition language; it is not automatic bilingual detection. |
+
+The language page shows whether a browser voice is detected. A detected voice still needs translated content for the requested operation.
+
+If recognition fails but audio capture works, recording can continue. On the diary page, stopping can preserve the audio in Activities without changing attendance or money. You can listen to the recording and type the entry instead. This is a fallback, not an alternative transcription engine.
+
+The app currently uses browser speech APIs, **not a Wispr Flow SDK/API integration**. It was built for the Scaler × Wispr Flow hackathon context.
+
+## Architecture
+
+The default app is a static React application. Parsing and calculations run in the browser; no application server is required for guest use.
+
+```mermaid
+flowchart TD
+    A[Voice input] --> B[Browser speech recognition]
+    A --> C[MediaRecorder audio capture]
+    D[Typed input] --> E[Transcript and activity log]
+    B --> E
+    E --> F[Rule parser and house matching]
+    F --> G[Clarify unclear details]
+    G --> H[Review and confirmation]
+    H --> I[Append ledger entry or correction]
+    I --> J[Calendar and salary calculations]
+    J --> K[Read-aloud or WhatsApp summary]
+    C --> L[IndexedDB recordings]
+    I --> M[localStorage diary]
+    E -. configured signed-in account .-> N[Supabase activity backup]
+    L -. configured signed-in account .-> N
+```
+
+| Technology | Purpose |
+| --- | --- |
+| React 19 | Components, navigation state, forms, and interactive diary. |
+| Vite 6 | Development server and production bundle. |
+| JavaScript / CSS | Application logic and responsive styling. |
+| Web Speech API | Browser recognition and speech synthesis. |
+| MediaRecorder | Original audio capture. |
+| localStorage / IndexedDB | Local diary state and audio persistence. |
+| Supabase JS | Optional OTP authentication and account activity backup. |
+| Node test runner | Parser, calculation, storage, and calendar regression tests. |
+| GitHub Actions / Pages | Test, build, and public deployment. |
+| Docker / nginx | Alternative local container build and static serving. |
+
+## Data model and privacy
+
+**House:** identifier, name/owner name, optional flat number and address, monthly salary.
+
+**Ledger entry:** identifier, house, date, status (`worked`, `leave`, or `payment`), advance amount, salary received, optional day quantity/additive flag, source text, optional audio reference, and an optional reference to the entry being corrected.
+
+**Activity:** original input or recorded change, event identifier/type, timestamp, and associated entry/audio details. Typing drafts are recorded on input changes; Activities can show these drafts.
+
+- Guest diary data is kept locally in the current browser profile and origin. Clearing browser storage can remove it.
+- Localhost, GitHub Pages, and the separate ChatGPT Sites deployment have separate storage. Their diaries do not automatically transfer.
+- Guest and signed-in accounts use separate local namespaces. Signing in does not migrate guest records automatically.
+- Activities has no app edit/delete controls, but local browser storage is not tamper-proof.
+- With Supabase configured, new signed-in account activities and recordings can be backed up. Full diary synchronization and restore are not implemented.
+- The supplied SQL restricts client activity access to the owner and blocks updates/deletes. Database administrators still retain control.
+- Browser speech services may process audio remotely. The optional AI adapter, if enabled, sends transcript and house information to its provider.
+- WhatsApp sharing opens a draft message; the app does not send it automatically.
+
+## Run locally
+
+Use **Node.js 22** to match the GitHub Actions environment, and npm.
+
+```sh
+git clone https://github.com/Sofia2200031904/HISAABSAKHI-SCALER-FLOW-HACKTHON-26-.git
+cd HISAABSAKHI-SCALER-FLOW-HACKTHON-26-
+npm ci
+npm run dev
+```
+
+Open `http://localhost:3000`. Choose guest access. Microphone use requires browser permission; recognition may require internet connectivity. A Chromium browser such as Chrome is a useful demo target, but voice availability must still be checked on the actual device.
+
+| Command | Purpose |
+| --- | --- |
+| `npm run dev` | Start Vite on port 3000. |
+| `npm test` | Run the automated regression suite. |
+| `npm run build` | Build static production assets in `dist/`. |
+| `npm run preview` | Serve a local preview of the production build on port 3000. |
+
+### Docker alternative
 
 ```sh
 docker compose up --build
 ```
 
-Open **http://localhost:3000 in Chrome**. First launch shows the HisaabSakhi language picker, then house setup. Choose a language and load demo data to open the diary. Returning users go directly to their diary.
+The multi-stage build uses Node 20 Alpine, then nginx to serve the application on port 3000 with SPA fallback. Guest mode needs no credentials. Docker execution has not been verified in the authoring environment.
 
-The multi-stage Dockerfile builds with `node:20-alpine`, then serves `dist` using `nginx:alpine`. The custom nginx config listens on **3000** with SPA fallback to `index.html`. Compose maps **3000:3000**. No API key or `.env` is required.
+## Authentication and optional services
 
-## Run without Docker
+### Supabase email and phone OTP
 
-Use Node.js 20.19+ or a current supported Node version:
+Follow [SETUP_AUTH.md](SETUP_AUTH.md) and review [supabase/setup.sql](supabase/setup.sql).
 
-```sh
-npm install
-npm run dev
+1. Create a Supabase project and configure email OTP delivery and a phone/SMS provider.
+2. Apply the owner-scoped activity/storage policies in the supplied SQL.
+3. Set the public project URL and public publishable key in a local `.env`:
+
+```dotenv
+VITE_SUPABASE_URL=https://YOUR-PROJECT.supabase.co
+VITE_SUPABASE_PUBLISHABLE_KEY=YOUR-PUBLIC-PUBLISHABLE-KEY
 ```
 
-Open **http://localhost:3000 in Chrome**. Permit microphone access when prompted. Browser dictation generally requires an internet connection. Tap the large mic to start; use Pause / hold, Resume and Stop & review. Keyboard users can activate these buttons with Enter or Space. Typing is always available as a fallback, including when speech recognition is unsupported.
+4. Restart development or rebuild for deployment. Set the deployed HTTPS URL in the authentication configuration as appropriate.
+5. Test email/SMS delivery and access policies with real configured accounts.
 
-```sh
-npm test
-npm run build
-npm run preview
-```
+The current GitHub Actions workflow does **not** inject Supabase configuration. A local `.env` is not uploaded or automatically available to GitHub Actions. Deployment build configuration must be added before verified login will work online.
 
-## A 90-second demo
+Never put a Supabase service-role key, database password, or other secret in browser variables. Public client configuration still requires appropriate access policies.
 
-1. Choose English (or Telugu/Hindi), then **Load demo data**. The three sample houses have salaries of ₹3,000, ₹2,500 and ₹2,000. Sample records are labelled as a demo diary.
-2. Tap the microphone and speak: **“Flat 204 worked, Reddy garu leave, Sharma ji worked.”** Stop & review, listen to the read-back, then tap Yes or tap the confirmation mic and say “yes”, “avunu” or “haan”, then stop. The original input is kept in Activities, but no pay or attendance entry is applied until confirmation.
-3. Speak: **“Flat 204 gave five hundred advance.”** Confirm. Tap Flat 204 to inspect the pay calculation and history.
-4. Speak: **“How much does Flat 204 owe me this month?”** The estimated balance appears and is read aloud.
-5. In history, choose **Correct entry** on the ₹500 record. Speak **“Flat 204 worked, 300 advance.”** Confirm. The old ₹500 entry remains struck through and a new ₹300 entry references its ID. The estimate uses only the replacement.
-6. Select **Share on WhatsApp** to open the prepared summary. The user chooses the recipient and sends it in WhatsApp.
+### Optional AI parser
 
-Other supported examples: “Ninna Reddy garu selavu”, “Flat rendu sunna naalugu aidu vandalu advance”, “फ्लैट 204 पांच सौ एडवांस”, and “ఫ్లాట్ 204 ఐదు వందలు అడ్వాన్స్”. Set the recognition language to match the language being spoken. Mixed-language accuracy depends on Chrome's speech service.
+The default parser needs no paid API key. A legacy optional adapter exists in `src/lib/aiParser.js`; failed or invalid AI responses fall back to rules.
 
-## Pay calculation
+**Do not configure a real `VITE_OPENAI_API_KEY` in a public deployment.** Vite embeds these variables into the downloadable JavaScript bundle. A production AI integration needs a server-side endpoint that protects its credentials. The public demo uses the built-in parser and does not have an AI transcription backend.
+
+## Deployment
+
+### Public GitHub Pages app
+
+**https://sofia2200031904.github.io/HISAABSAKHI-SCALER-FLOW-HACKTHON-26-/**
+
+The workflow in [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) runs on pushes to `main` or manual dispatch:
+
+1. Check out the source and configure Node 22.
+2. Install exact lockfile dependencies with `npm ci`.
+3. Run tests.
+4. Build using the repository's GitHub Pages base path.
+5. Upload `dist/` and deploy to GitHub Pages.
+
+GitHub Pages must use **GitHub Actions** as its publishing source. If this repository is renamed or forked under a different name, update the workflow's `--base` path and the links in this README.
+
+A separate ChatGPT Sites deployment also exists at `https://hisaabsakhi-smile-sofia.auralbrush256.chatgpt.site`, with owner-only access at the time of documentation. GitHub pushes update GitHub Pages; they do not automatically update that separate deployment. `.openai/hosting.json` describes the separate Sites project and is not required by GitHub Pages.
+
+## Testing
+
+The current automated suite contains **28 tests**. It covers:
+
+- House matching, flat-number wording, multilingual numbers, and ambiguity handling.
+- Telugu transcript examples for attendance, payments, leave cancellation, and spoken flat/advance numbers.
+- Day quantities adding to existing totals and salary payments reducing the balance without adding work days.
+- Correction chains, month boundaries, advance preservation, and leave deduction refunds.
+- Calendar layout, leap years, and corrected attendance markers.
+- Guest/account storage isolation, language preference persistence, and translation-key parity.
+- Matching-voice fallback behavior and a mocked recognition lifecycle.
+
+Automated tests do not establish real-world speech accuracy. Before a presentation, manually test microphone permission, Telugu/Hindi/English recognition, pause/resume, playback, corrections, and storage persistence on the presentation device. Email/SMS verification requires configured providers and separate live testing.
+
+## Project structure
 
 ```text
-amount_due = round(monthly_salary - monthly_salary / 30 * current_month_leaves - current_month_advances - current_month_salary_received)
+.github/workflows/deploy.yml   GitHub Pages pipeline
+.openai/hosting.json           Separate ChatGPT Sites configuration
+src/
+  main.jsx                    App entry point
+  App.jsx                     Main diary workflow and persistence
+  styles.css                  Responsive styles
+  components/
+    AuthGate.jsx              Guest and OTP login screens
+    DevicePreview.jsx         Mobile/tablet/laptop width controls
+    Sidebar.jsx               Navigation
+    HouseSetup.jsx            Add houses and salary details
+    LanguagePicker.jsx        Spoken-language preferences
+    MicButton.jsx             Capture, pause/resume, and playback
+    ConfirmCard.jsx           Review before saving
+    HouseCard.jsx             Balance and calculation breakdown
+    DiaryCalendar.jsx         Calendar navigation and filtering
+    HistoryList.jsx           Entries and corrections
+    Activities.jsx            Original inputs and activity history
+  lib/
+    parser.js                 Rule parser and house matching
+    aiParser.js               Optional AI adapter
+    speech.js                 Recognition and speech synthesis
+    readAloud.js               Translated summaries
+    calc.js                   Attendance and salary calculations
+    entries.js                Leave reversal resolution
+    calendar.js               Calendar cells and totals
+    storage.js                Local diary persistence
+    activity.js               Activity events and audio storage
+    auth.js                   Optional Supabase client/auth helpers
+    auditSync.js              Account activity backup
+    i18n.js                   Interface strings
+    languages.js              Language metadata
+    seed.js                   Labelled demo data
+supabase/setup.sql            Activity and recording access policies
+tests/                        Automated regression tests
+SETUP_AUTH.md                 Authentication setup guide
+.env.example                  Placeholder configuration
+Dockerfile                    Container build
+nginx.conf                    Static server configuration
+docker-compose.yml            Local Docker startup
 ```
 
-The prototype uses the requested fixed 30-day deduction rule. Every recorded leave is deducted; it does not model paid leave, partial months, salary payments, different household contracts, or salary changes over time. A displayed balance is the full monthly estimate, not wages accrued to today's date. A negative balance is retained rather than hidden.
+## Limitations and roadmap
 
-Only active entries dated in the current local-calendar month count. An entry is inactive when another entry points to it with `corrects_entry_id`. Attendance counts once per house per date; if multiple active attendance entries exist, the latest appended record determines that day's status. Separate advances are summed. Repeated entries show a warning before saving; use a correction when replacing an existing amount rather than adding a second advance.
+The following are **future work**, not claims about the current demo:
 
-## Implementation
+- Reliable server-backed speech recognition and synthesis with verified language coverage.
+- Broader Telugu/Hindi phrase coverage and usability testing with domestic workers.
+- Configurable household leave policies, paid leave, partial months, and historical salary changes.
+- Better detection of overlapping counted-day batches and individual dates.
+- Full account diary synchronization, restore, and export/import.
+- Production OTP configuration and end-to-end account security testing.
+- More accessible spoken onboarding and additional translated transaction summaries.
 
-- React + Vite; plain JavaScript, no backend.
-- Web Speech API for recognition and speech synthesis; selected locales `te-IN`, `hi-IN`, `en-IN`.
-- Rule-based parsing with house-name normalization, Levenshtein matching, simple multilingual numbers, ambiguity prompts, and today/yesterday handling.
-- `localStorage` persistence with failed-save feedback; no silent success if storage fails.
-- Append-only corrections, localized WhatsApp summaries, and mobile-first accessible controls.
-- Node's built-in test runner for parser, translation parity, demo data and calculations.
+## Author and rights
 
-## Optional AI
+**Challa Smile Sofia** · [GitHub: Sofia2200031904](https://github.com/Sofia2200031904)
 
-The default is **AI mode off, using built-in parser**. `.env.example` documents the optional variable. For a private local experiment, set `VITE_OPENAI_API_KEY` to an actual key in a local `.env` and restart Vite. Missing keys, placeholder values, failed requests, invalid model output and timeouts fall back to the built-in parser. The optional adapter uses the [OpenAI Chat Completions API](https://developers.openai.com/api/reference/resources/chat).
+Created for the **Scaler × Wispr Flow hackathon**.
 
-**Vite variables are embedded in browser code. Do not put a real key into a publicly shared build.** This no-backend prototype cannot keep a browser API key secret. The Docker build deliberately excludes `.env`, keeping the judge's build key-free. A production AI integration needs a server-side proxy. No paid API requests are made in default mode.
-
-## Known limits
-
-- Chrome speech recognition availability, network access and OS voice packs vary. Telugu/Hindi read-back needs an installed matching voice; the UI reports when one is missing. A real microphone and all three OS voices need manual testing on the demo machine.
-- The built-in parser handles listed phrases and simple numbers, not unrestricted conversation. Say each house separately using a comma/pause or “and / aur / inka / mariyu”. Unclear entries require clarification, and confirmation is always required.
-- Demo data includes 12 days in the current month; during the first 11 days of a month it stops at today to avoid future records. Loading demo data appends sample houses and never replaces personal entries.
-- Guest data stays in this browser profile and can be lost if browser storage is cleared. Configured signed-in accounts can back up activities and recordings to Supabase; full diary sync/restore is not implemented. Speech services may process audio remotely; optional AI sends the transcript and house list to OpenAI.
-- No real WhatsApp integration or automatic messages: the share link opens a user-reviewed message.
-- The configured Docker image must be tested on a machine with Docker installed. Docker was unavailable in the authoring environment.
-
-## Files
-
-```text
-HisaabSakhi/
-├── package.json
-├── package-lock.json
-├── index.html
-├── vite.config.js
-├── Dockerfile
-├── docker-compose.yml
-├── nginx.conf
-├── .dockerignore
-├── .env.example
-├── .gitignore
-├── README.md
-├── src/
-│   ├── main.jsx
-│   ├── App.jsx
-│   ├── styles.css
-│   ├── components/
-│   │   ├── LanguagePicker.jsx
-│   │   ├── HouseSetup.jsx
-│   │   ├── MicButton.jsx
-│   │   ├── ConfirmCard.jsx
-│   │   ├── HouseCard.jsx
-│   │   └── HistoryList.jsx
-│   └── lib/
-│       ├── speech.js
-│       ├── parser.js
-│       ├── aiParser.js
-│       ├── storage.js
-│       ├── calc.js
-│       ├── i18n.js
-│       └── seed.js
-└── tests/
-    └── core.test.js
-```
+© Challa Smile Sofia. All rights reserved. No open-source license is currently included in this repository. The project does not claim a granted patent.
