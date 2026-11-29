@@ -3,3 +3,6 @@ dist/
 .env
 work/
 outputs/
+
+.env.*
+!.env.example

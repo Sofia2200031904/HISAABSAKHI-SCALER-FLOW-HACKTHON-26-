@@ -2,7 +2,20 @@
 
 A voice-first work and advance diary for domestic workers, in Telugu, Hindi and English.
 
+## Deployment
+
+The app is deployed through ChatGPT Sites. Its current deployment has owner-only access:
+https://hisaabsakhi-smile-sofia.auralbrush256.chatgpt.site
+
+This repository contains source code, not personal diary records. Guest data stays in each browser and does not move between localhost and a deployed domain. Verified email/mobile login is not configured in the demo.
+
 ## Latest app behavior
+
+- Houses support owner name, optional flat number and address.
+- Explicit day quantities are additive: one existing leave plus “add 2 days leave” becomes three. Salary received and advances are separate; total received includes both once.
+- A save notification names the house and updated totals. Use the date picker or a calendar correction for past dates.
+- Telugu phrase parsing is tested, but live dictation and spoken output depend on browser services and available voices. Selecting a language is not a guarantee of audio support.
+
 
 - Start with guest access or real Supabase email/mobile OTP sign-in. Verified login requires project configuration; see `SETUP_AUTH.md`. Guest mode remains key-free. Guest and signed-in users use separate local diary namespaces.
 - The top-right interface picker contains Telugu, Hindi and English only. The Languages page retains all 27 spoken-language preferences. House summaries and confirmation facts have translated read-back templates for 14 languages. A matching installed voice is required; missing voices/translations are reported and never silently replaced with English audio.
@@ -65,7 +78,7 @@ Other supported examples: “Ninna Reddy garu selavu”, “Flat rendu sunna naa
 ## Pay calculation
 
 ```text
-amount_due = round(monthly_salary - monthly_salary / 30 * current_month_leaves - current_month_advances)
+amount_due = round(monthly_salary - monthly_salary / 30 * current_month_leaves - current_month_advances - current_month_salary_received)
 ```
 
 The prototype uses the requested fixed 30-day deduction rule. Every recorded leave is deducted; it does not model paid leave, partial months, salary payments, different household contracts, or salary changes over time. A displayed balance is the full monthly estimate, not wages accrued to today's date. A negative balance is retained rather than hidden.
