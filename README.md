@@ -4,7 +4,7 @@
 
 A voice-first attendance and salary diary for domestic workers who work in multiple homes. Built by **Challa Smile Sofia** for the **Scaler × Wispr Flow hackathon**.
 
-[Open the live app](https://hisaabsakhi-smile-sofia.auralbrush256.chatgpt.site) · [View deployment runs](https://github.com/Sofia2200031904/HISAABSAKHI-SCALER-FLOW-HACKTHON-26-/actions) · [Authentication setup](SETUP_AUTH.md)
+[Open the live app](https://ha-gamma-eight.vercel.app) · [View deployment runs](https://github.com/Sofia2200031904/HISAABSAKHI-SCALER-FLOW-HACKTHON-26-/actions) · [Authentication setup](SETUP_AUTH.md)
 
 > **Demo status:** Use **Continue as guest**. Verified email/mobile login requires Supabase configuration. Telugu phrase parsing is tested, but live speech recognition and spoken playback depend on the browser, network, and available voices. The language menu does not guarantee audio support for every listed language.
 
@@ -22,7 +22,7 @@ The supplied submission brief asks for one working voice-first flow for India. I
 | 2. YouTube demo | **Pending — recording and YouTube URL not yet provided.** Show the product working in **3 minutes or less**. | Pending |
 | 3. Pitch deck PDF | [Download the exact nine-slide pitch deck](docs/HisaabSakhi-Pitch-Exact-9-Slides.pdf). Uses the required wording and stays below 10 MB. | Available |
 | Editable pitch deck | [Download the visual PowerPoint](docs/HisaabSakhi-Pitch-Exact-9-Slides-Visual.pptx). Nine editable slides with clean text, prototype screenshots and speaker notes. | Available |
-| 4. Live link | [Open HisaabSakhi](https://hisaabsakhi-smile-sofia.auralbrush256.chatgpt.site) — public, non-GitHub hosting. Use **Continue as guest**. | Available |
+| 4. Live link | [Open HisaabSakhi on Vercel](https://ha-gamma-eight.vercel.app) — public production deployment. Use **Continue as guest**. | Available |
 
 ### One-command startup for reviewers
 

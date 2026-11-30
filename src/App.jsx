@@ -1,3 +1,4 @@
+import CloudVoiceSettings from './components/CloudVoiceSettings.jsx';
 import { useEffect, useRef, useState } from 'react';
 import LanguagePicker from './components/LanguagePicker.jsx';
 import HouseSetup from './components/HouseSetup.jsx';
@@ -317,6 +318,7 @@ export default function App({ owner = 'guest', identity = { id: 'guest' }, onLog
           {languages.filter(item => ['te', 'hi', 'en'].includes(item.code)).map(item => <option key={item.code} value={item.code}>{item.name}</option>)}
         </select>
       </header>
+      <CloudVoiceSettings />
       <div className="account-strip"><span>{t(language, identity.id === 'guest' ? 'guest' : 'verified')}</span><button className="text-button" onClick={onLogout}>{t(language, 'logout')}</button></div>
       {syncError && <p className="notice" role="status">{syncError}</p>}
       {error && <div className="error" role="alert">{t(language, error)}<button aria-label={t(language, 'close')} onClick={() => setError('')}>×</button></div>}
@@ -345,7 +347,7 @@ export default function App({ owner = 'guest', identity = { id: 'guest' }, onLog
           <label className="context-house">{t(language, 'contextHouse')}<select value={contextHouse} onChange={event => setContextHouse(event.target.value)}><option value="">{t(language, 'autoHouse')}</option>{data.houses.map(house => <option key={house.id} value={house.id}>{house.name}</option>)}</select></label>
           <label className="context-house">{t(language, 'entryDate')}<input type="date" value={correction?.date || entryDate} disabled={Boolean(correction)} onChange={event => setEntryDate(event.target.value)} /></label>
           <p className="small muted">{t(language, 'chooseSpeech')}: {languageInfo(speechLanguage).name}</p>
-          <MicButton language={speechLanguage} onComplete={processTranscript} onError={fail} disabled={busy} />
+          <MicButton houseNames={data.houses.map(h=>h.name)} language={speechLanguage} onComplete={processTranscript} onError={fail} disabled={busy} />
           <p className="voice-example">{t(language, 'example')}</p>
         </section>}
         {busy && <p className="notice" role="status">{t(language, 'working')}</p>}

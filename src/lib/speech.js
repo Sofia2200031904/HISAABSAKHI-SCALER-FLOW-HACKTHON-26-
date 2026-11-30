@@ -1,3 +1,7 @@
+import { cloudEnabled, cloudRequest } from './cloudSpeech.js';
+let cloudPlayer;
+let cloudAbort;
+let playGeneration = 0;
 import { locale } from './i18n.js';
 import { languageInfo } from './languages.js';
 
@@ -45,6 +49,11 @@ export function createRecorder(language, { onTranscript, onComplete, onError, on
 
 export function speak(text, language) {
   language = languageInfo(language).primary || language;
+  if (cloudEnabled() && ['te','hi','en'].includes(language)) {
+    stopSpeaking(); const generation=playGeneration; cloudAbort=new AbortController();
+    cloudRequest('speak',{text,language},cloudAbort.signal).then(r=>r.blob()).then(async blob=>{if(generation!==playGeneration)return; const url=URL.createObjectURL(blob);cloudPlayer=new Audio(url);cloudPlayer.onended=()=>URL.revokeObjectURL(url);cloudPlayer.onerror=()=>URL.revokeObjectURL(url);await cloudPlayer.play();}).catch(error=>{if(error.name!=='AbortError') window.dispatchEvent(new CustomEvent('hisaab-voice-unavailable',{detail:language}));});
+    return true;
+  }
   if (!window.speechSynthesis) return;
   window.speechSynthesis.cancel();
   const utterance = new SpeechSynthesisUtterance(text);
@@ -62,5 +71,6 @@ export function speak(text, language) {
 }
 
 export function stopSpeaking() {
+  playGeneration++; cloudAbort?.abort(); cloudPlayer?.pause();
   window.speechSynthesis?.cancel();
 }

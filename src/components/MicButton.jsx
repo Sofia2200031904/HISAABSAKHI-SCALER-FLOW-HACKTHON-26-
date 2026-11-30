@@ -1,8 +1,9 @@
+import { cloudEnabled, transcribeAudio } from '../lib/cloudSpeech.js';
 import { useEffect, useRef, useState } from 'react';
 import { createRecorder, recognitionSupported, stopSpeaking } from '../lib/speech.js';
 import { t } from '../lib/i18n.js';
 
-export default function MicButton({ language, onComplete, onError, disabled = false, compact = false, label }) {
+export default function MicButton({ language, houseNames = [], onComplete, onError, disabled = false, compact = false, label }) {
   const recognition = useRef(null);
   const media = useRef(null);
   const stream = useRef(null);
@@ -16,6 +17,8 @@ export default function MicButton({ language, onComplete, onError, disabled = fa
   const [transcript, setTranscript] = useState('');
   const [audioWarning, setAudioWarning] = useState(false);
   const [recognitionWarning, setRecognitionWarning] = useState('');
+  const lastRecording = useRef(null);
+  const [cloudError, setCloudError] = useState('');
   const [preview, setPreview] = useState('');
   useEffect(() => () => { if (preview) URL.revokeObjectURL(preview); }, [preview]);
   const supported = recognitionSupported();
@@ -44,13 +47,21 @@ export default function MicButton({ language, onComplete, onError, disabled = fa
     media.current = null;
     stream.current = null;
     if (!mounted.current) return;
-    setState('idle');
     if (audioBlob?.size) setPreview(URL.createObjectURL(audioBlob));
+    lastRecording.current = audioBlob;
+    if (cloudEnabled() && audioBlob?.size) {
+      setState('transcribing');
+      try { text = await transcribeAudio(audioBlob, language, houseNames); setCloudError(''); }
+      catch (error) { if(mounted.current) { setCloudError('Cloud transcription failed (' + error.message + '). Recording retained; retry or type your entry.'); setState('idle'); } return; }
+    }
+    if (!mounted.current) return;
+    setState('idle');
     onComplete(text, { audioBlob, input: 'voice' });
   }
 
   function segment() {
     intent.current = 'recording';
+    if (cloudEnabled()) { setState('recording'); return; }
     if (!supported || recognitionFailed.current) {
       setRecognitionWarning('recognitionOffline');
       setState('recording');
@@ -105,7 +116,7 @@ export default function MicButton({ language, onComplete, onError, disabled = fa
     setState('starting');
     try {
       if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) throw new Error('audio-unavailable');
-      const audioStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      const audioStream = await navigator.mediaDevices.getUserMedia({ audio: {echoCancellation:true,noiseSuppression:true,autoGainControl:true} });
       if (!mounted.current) { audioStream.getTracks().forEach(track => track.stop()); return; }
       stream.current = audioStream;
       const mimeType = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4'].find(type => MediaRecorder.isTypeSupported(type));
@@ -142,7 +153,7 @@ export default function MicButton({ language, onComplete, onError, disabled = fa
   }
 
   const active = state !== 'idle';
-  const waiting = ['starting', 'pausing', 'stopping'].includes(state);
+  const waiting = ['starting', 'pausing', 'stopping', 'transcribing'].includes(state);
   const statusKey = state === 'recording' ? 'recordingNow' : state === 'paused' ? 'paused' : waiting ? 'working' : 'tapRecord';
   return <div className={`mic-area ${compact ? 'compact' : ''}`}>
     <button type="button" className={`mic-button ${state === 'recording' ? 'listening' : ''}`}
@@ -153,7 +164,8 @@ export default function MicButton({ language, onComplete, onError, disabled = fa
     <strong role="status">{t(language, statusKey)}</strong>
     {label && <p className="small muted">{label}</p>}
     {active && <div className="record-controls"><button className="secondary" disabled={waiting} onClick={state === 'paused' ? resume : pause}>{state === 'paused' ? '▶' : 'Ⅱ'} {t(language, state === 'paused' ? 'resumeRecord' : 'pauseRecord')}</button><button className="primary" disabled={waiting} onClick={stop}>■ {t(language, 'stopRecord')}</button></div>}
-    {(recognitionWarning || !supported) && <p className="notice" role="alert">{t(language, recognitionWarning || 'recognitionOffline')} {media.current && t(language, 'recordingOnly')}</p>}
+    {cloudError && <div role="alert"><p>{cloudError}</p><button type="button" disabled={waiting} onClick={async()=>{setState('transcribing');try{const text=await transcribeAudio(lastRecording.current,language,houseNames);setCloudError('');setState('idle');onComplete(text,{audioBlob:lastRecording.current,input:'voice'});}catch(e){setCloudError('Retry failed: '+e.message);setState('idle');}}}>Retry saved recording</button></div>}
+    {!cloudEnabled() && (recognitionWarning || !supported) && <p className="notice" role="alert">{t(language, recognitionWarning || 'recognitionOffline')} {media.current && t(language, 'recordingOnly')}</p>}
     {preview && <div><p>{t(language, 'recordingPreview')}</p><audio controls src={preview} /></div>}
     {audioWarning && <p className="notice">{t(language, 'audioUnavailable')}</p>}
     {transcript && <p className="live-transcript" aria-live="polite">“{transcript}”</p>}

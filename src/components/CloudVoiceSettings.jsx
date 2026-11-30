@@ -1,0 +1,7 @@
+import { useState } from 'react';
+import { cloudEnabled } from '../lib/cloudSpeech.js';
+export default function CloudVoiceSettings(){
+ const [enabled,setEnabled]=useState(cloudEnabled);const [code,setCode]=useState('');const [status,setStatus]=useState('');
+ async function connect(e){e.preventDefault();setStatus('Checking speech service…');try{const r=await fetch('/api/voice');const data=await r.json();if(!r.ok||!data.configured)throw new Error();sessionStorage.setItem('hisaab.cloud.code',code);setEnabled(true);setCode('');setStatus('Cloud speech selected. The access code is verified when you use speech.');}catch{setStatus('Cloud speech is not configured on this deployment. Browser speech and typing remain available.');}}
+ return <details className="surface"><summary>Speech connection · {enabled?'Cloud':'Browser'}</summary><p>Cloud speech sends recordings, house-name hints, and entry text to OpenAI. Read-aloud uses an AI-generated voice. Telugu, Hindi, English and their mixed speech are the target languages; review every result.</p>{enabled?<button onClick={()=>{sessionStorage.removeItem('hisaab.cloud.code');setEnabled(false);setStatus('Browser mode selected.');}}>Use browser speech</button>:<form onSubmit={connect}><label>Demo access code (not an API key)<input type="password" minLength={16} required value={code} onChange={e=>setCode(e.target.value)} autoComplete="off" /></label><button type="submit">Enable cloud speech and agree to send audio</button></form>}<p role="status">{status}</p></details>;
+}
