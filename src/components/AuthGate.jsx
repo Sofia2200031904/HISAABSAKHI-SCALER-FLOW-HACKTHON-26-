@@ -1,6 +1,11 @@
 import { useEffect, useState } from 'react';
 import { authConfigured, normalizePhone, supabase } from '../lib/auth.js';
 
+const authRedirectUrl = import.meta.env.VITE_AUTH_REDIRECT_URL
+  || (window.location.hostname.endsWith('vercel.app')
+    ? 'https://ha-gamma-eight.vercel.app'
+    : window.location.origin);
+
 export default function AuthGate({ children }) {
   const [identity, setIdentity] = useState(null);
   const [loading, setLoading] = useState(authConfigured);
@@ -37,7 +42,7 @@ export default function AuthGate({ children }) {
     setBusy(true); setError('');
     try {
       const { error: failure } = await supabase.auth.signInWithOtp(method === 'email'
-        ? { email: target, options: { shouldCreateUser: true, emailRedirectTo: window.location.origin } }
+        ? { email: target, options: { shouldCreateUser: true, emailRedirectTo: authRedirectUrl } }
         : { phone: target, options: { shouldCreateUser: true, channel: 'sms' } });
       if (failure) throw failure;
       setSentTo({ method, target }); setCooldown(60);
