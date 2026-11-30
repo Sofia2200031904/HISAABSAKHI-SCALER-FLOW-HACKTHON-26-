@@ -6,6 +6,14 @@ const authRedirectUrl = import.meta.env.VITE_AUTH_REDIRECT_URL
     ? 'https://ha-gamma-eight.vercel.app'
     : window.location.origin);
 
+function friendlyAuthError(failure, method) {
+  const message = failure?.message || '';
+  if (method === 'phone' && /unsupported phone provider|phone provider/i.test(message)) {
+    return 'Mobile OTP is not enabled yet. The app owner must connect an SMS provider (such as Twilio) in Supabase Authentication → Providers. Email OTP and Guest access are available now.';
+  }
+  return message || 'Could not send code. Please try again.';
+}
+
 export default function AuthGate({ children }) {
   const [identity, setIdentity] = useState(null);
   const [loading, setLoading] = useState(authConfigured);
@@ -46,7 +54,7 @@ export default function AuthGate({ children }) {
         : { phone: target, options: { shouldCreateUser: true, channel: 'sms' } });
       if (failure) throw failure;
       setSentTo({ method, target }); setCooldown(60);
-    } catch (failure) { setError(failure.message || 'Could not send code. Please try again.'); }
+    } catch (failure) { setError(friendlyAuthError(failure, method)); }
     finally { setBusy(false); }
   }
 
