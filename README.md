@@ -322,11 +322,11 @@ The default parser needs no paid API key. A legacy optional adapter exists in `s
 
 ## Deployment
 
-### Primary public live app
+### Public live app
 
-**https://hisaabsakhi-smile-sofia.auralbrush256.chatgpt.site**
+**https://ha-gamma-eight.vercel.app**
 
-The primary submission link is hosted on ChatGPT Sites, not github.io. GitHub remains the source repository. A secondary GitHub Pages deployment remains configured as a backup.
+The submission link is hosted on Vercel. GitHub remains the source repository.
 
 The workflow in [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) runs on pushes to `main` or manual dispatch:
 
@@ -338,7 +338,7 @@ The workflow in [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) r
 
 GitHub Pages must use **GitHub Actions** as its publishing source. If this repository is renamed or forked under a different name, update the workflow's `--base` path and the links in this README.
 
-The primary ChatGPT Sites deployment at `https://hisaabsakhi-smile-sofia.auralbrush256.chatgpt.site` is public. GitHub pushes update GitHub Pages; they do not automatically update that separate deployment. `.openai/hosting.json` describes the primary Sites project and is not required by GitHub Pages.
+Vercel deploys the production app from the `main` branch. The public URL above is the link to submit.
 
 ## Testing
 
@@ -358,7 +358,6 @@ Automated tests do not establish real-world speech accuracy. Before a presentati
 
 ```text
 .github/workflows/deploy.yml   GitHub Pages pipeline
-.openai/hosting.json           Separate ChatGPT Sites configuration
 src/
   main.jsx                    App entry point
   App.jsx                     Main diary workflow and persistence
