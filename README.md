@@ -34,15 +34,18 @@ docker compose up --build
 
 Open **http://localhost:3000**. Guest mode starts without secret keys. Browser microphone permission and a working recognition service are needed for live dictation; typing remains available. Email/mobile OTP is optional and not configured in the demo.
 
-### Planned demo outline (under 3 minutes)
+### YouTube demo plan (2:30–2:50 maximum)
 
-- **0:00–0:25:** Explain the worker's problem and show guest access and a house.
-- **0:25–1:15:** Demonstrate an actual spoken entry, review the recognized facts, and save.
-- **1:15–1:55:** Add leave days and a payment; show updated totals and the balance.
-- **1:55–2:30:** Show the calendar, original activity, and a correction.
-- **2:30–2:55:** Explain dependencies, current speech limitations, and the first pilot plan.
+**Demo video URL:** Pending — record in Chrome and upload as Unlisted or Public. Do not submit this placeholder as the final URL.
 
-Record the real working flow. A typed fallback should be labelled as typed, not presented as successful speech recognition.
+1. **0:00–0:20 — Problem:** Say: “Domestic workers in India work in four or five houses a day. Their pay depends on leaves and advances that nobody writes down. On payday, if the numbers don't match, she has no proof and usually accepts less. We built HisaabSakhi to fix that, using just her voice.”
+2. **0:20–0:40 — Setup:** Choose Telugu and show the houses. Say: “She picks her language and adds the houses she works in, once.” Use **Load demo data** if setup would take too long.
+3. **0:40–1:40 — Voice entry:** Speak: “Flat 204 lo pani chesanu, 500 advance ichharu, Reddy garu illu selavu.” Show the transcript, confirmation card, spoken read-back, and updated days, leaves, advance, and amount due. Confirm with “avunu” or the Yes button.
+4. **1:40–2:05 — Question:** Ask: “Flat 204 ki ee nela entha raavali?” Show and play the spoken answer.
+5. **2:05–2:25 — Mistake handling:** Use an unclear or unknown house name and show the app asking which house, then correct it.
+6. **2:25–2:50 — Share and close:** Tap **Share on WhatsApp** and say: “No typing, no forms. She speaks for 30 seconds a day and finally has her own record. It runs with no API keys, and data stays on her phone. Thank you.”
+
+Record Chrome with microphone and system audio enabled (Xbox Game Bar or OBS), use the mobile preview, keep the final video below three minutes, and test the uploaded link in an incognito window. If recognition fails, label the fallback as typed rather than presenting it as speech.
 
 ### Planned pitch PDF content
 
