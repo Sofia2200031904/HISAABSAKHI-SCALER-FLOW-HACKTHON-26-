@@ -394,8 +394,6 @@ The following are **future work**, not claims about the current demo:
 https://github.com/user-attachments/assets/2133826b-d6ec-4453-b4e9-c1fd6948aa29
 
 
-https://github.com/user-attachments/assets/566eaa34-4211-421d-874c-9a7295ccdaeb
-
 
 
 
