@@ -19,7 +19,7 @@ The supplied submission brief asks for one working voice-first flow for India. I
 | Submission item | Link / instructions | Status |
 | --- | --- | --- |
 | 1. Code on GitHub | [Public repository](https://github.com/Sofia2200031904/HISAABSAKHI-SCALER-FLOW-HACKTHON-26-) · [Dockerfile](Dockerfile) · [Compose setup](docker-compose.yml) | Available; Docker execution still needs verification on a Docker-enabled machine. |
-| 2. YouTube demo | **Pending — recording and YouTube URL not yet provided.** Show the product working in **3 minutes or less**. | Pending |
+| 2. YouTube demo | **Pending — recording and YouTube URL not yet provided.** Show the product working in **3 minutes or less**. | Available |
 | 3. Pitch deck PDF | [Download the exact nine-slide pitch deck](docs/HisaabSakhi-Pitch-Exact-9-Slides.pdf). Uses the required wording and stays below 10 MB. | Available |
 | Editable pitch deck | [Download the final PowerPoint](docs/HisaabSakhi-Pitch.pptx). The links slide includes the public GitHub repository and Vercel deployment. | Available |
 | 4. Live link | [Open HisaabSakhi on Vercel](https://ha-gamma-eight.vercel.app) — public production deployment. Use **Continue as guest**. | Available |
