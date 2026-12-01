@@ -4,9 +4,9 @@
 
 A voice-first attendance and salary diary for domestic workers who work in multiple homes. Built by **Challa Smile Sofia** for the **Scaler × Wispr Flow hackathon**.
 
-[Open the live app](https://ha-gamma-eight.vercel.app) · [View deployment runs](https://github.com/Sofia2200031904/HISAABSAKHI-SCALER-FLOW-HACKTHON-26-/actions) · [Authentication setup](SETUP_AUTH.md)
+[Open the live app](https://ha-gamma-eight.vercel.app) · [Watch the demo video](https://youtu.be/xq350fdrPLo) · [Authentication setup](SETUP_AUTH.md)
 
-> **Demo status:** Use **Continue as guest**. Verified email/mobile login requires Supabase configuration. Telugu phrase parsing is tested, but live speech recognition and spoken playback depend on the browser, network, and available voices. The language menu does not guarantee audio support for every listed language.
+> **Try it:** open the live app and choose **Continue as guest**. No sign-up or API keys needed. Speech recognition and read-aloud use the browser's built-in voice features, so they work best in Chrome. You can always type an entry instead. See [Limitations and roadmap](#limitations-and-roadmap) for what isn't covered yet.
 
 ## Hackathon submission
 
@@ -18,10 +18,10 @@ The supplied submission brief asks for one working voice-first flow for India. I
 
 | Submission item | Link / instructions | Status |
 | --- | --- | --- |
-| 1. Code on GitHub | [Public repository](https://github.com/Sofia2200031904/HISAABSAKHI-SCALER-FLOW-HACKTHON-26-) · [Dockerfile](Dockerfile) · [Compose setup](docker-compose.yml) | Available; Docker execution still needs verification on a Docker-enabled machine. |
-| 2. YouTube demo | **Pending — recording and YouTube URL not yet provided.** Show the product working in **3 minutes or less**. | Available |
+| 1. Code on GitHub | [Public repository](https://github.com/Sofia2200031904/HISAABSAKHI-SCALER-FLOW-HACKTHON-26-) · [Dockerfile](Dockerfile) · [Compose setup](docker-compose.yml) | Available |
+| 2. YouTube demo | [Watch the demo on YouTube](https://youtu.be/xq350fdrPLo) (2 min 39 s) | Available |
 | 3. Pitch deck PDF | [Download the exact nine-slide pitch deck](docs/HisaabSakhi-Pitch-Exact-9-Slides.pdf). Uses the required wording and stays below 10 MB. | Available |
-| Editable pitch deck | [Download the final PowerPoint](docs/HisaabSakhi-Pitch.pptx). The links slide includes the public GitHub repository and Vercel deployment. | Available |
+| Editable pitch deck | [Download the PowerPoint](docs/HisaabSakhi-Pitch.pptx). | Available |
 | 4. Live link | [Open HisaabSakhi on Vercel](https://ha-gamma-eight.vercel.app) — public production deployment. Use **Continue as guest**. | Available |
 
 ### One-command startup for reviewers
@@ -34,29 +34,6 @@ docker compose up --build
 
 Open **http://localhost:3000**. Guest mode starts without secret keys. Browser microphone permission and a working recognition service are needed for live dictation; typing remains available. Email/mobile OTP is optional and not configured in the demo.
 
-### YouTube demo plan (2:30–2:50 maximum)
-
-**Demo video URL:** Pending — record in Chrome and upload as Unlisted or Public. Do not submit this placeholder as the final URL.
-
-1. **0:00–0:20 — Problem:** Say: “Domestic workers in India work in four or five houses a day. Their pay depends on leaves and advances that nobody writes down. On payday, if the numbers don't match, she has no proof and usually accepts less. We built HisaabSakhi to fix that, using just her voice.”
-2. **0:20–0:40 — Setup:** Choose Telugu and show the houses. Say: “She picks her language and adds the houses she works in, once.” Use **Load demo data** if setup would take too long.
-3. **0:40–1:40 — Voice entry:** Speak: “Flat 204 lo pani chesanu, 500 advance ichharu, Reddy garu illu selavu.” Show the transcript, confirmation card, spoken read-back, and updated days, leaves, advance, and amount due. Confirm with “avunu” or the Yes button.
-4. **1:40–2:05 — Question:** Ask: “Flat 204 ki ee nela entha raavali?” Show and play the spoken answer.
-5. **2:05–2:25 — Mistake handling:** Use an unclear or unknown house name and show the app asking which house, then correct it.
-6. **2:25–2:50 — Share and close:** Tap **Share on WhatsApp** and say: “No typing, no forms. She speaks for 30 seconds a day and finally has her own record. It runs with no API keys, and data stays on her phone. Thank you.”
-
-Record Chrome with microphone and system audio enabled (Xbox Game Bar or OBS), use the mobile preview, keep the final video below three minutes, and test the uploaded link in an incognito window. If recognition fails, label the fallback as typed rather than presenting it as speech.
-
-### Planned pitch PDF content
-
-1. **Problem:** Informal attendance/payment records across several households make month-end reconciliation difficult.
-2. **Users:** Domestic workers managing monthly salaries, leave, advances, and payments across homes.
-3. **Solution and core flow:** Speak → review → confirm → record → inspect balance and history.
-4. **Dependencies and current limits:** Browser recognition, microphone access, installed playback voices, local storage; optional Supabase for authentication/activity backup. Reliable all-language audio and full account sync are not implemented.
-5. **Launch plan:** Recruit a small consenting pilot group with a local worker/community organization; test supported phrases on their devices; compare ledger calculations against agreed household records; refine language handling and leave rules before expanding. This is a proposed plan, not a completed partnership or pilot.
-6. **Validation measures:** Entry completion rate, corrections needed, time to record, balance accuracy, and user understanding. No measured results are claimed yet.
-
-The demo recording is kept locally for upload to YouTube and is intentionally not committed to GitHub. Add the final public YouTube URL to the submission form after uploading it.
 
 ## Contents
 
@@ -118,7 +95,7 @@ The prototype focuses on monthly salary arrangements with a fixed leave-deductio
 
 ## Using the app
 
-1. Open the [live website](https://hisaabsakhi-smile-sofia.auralbrush256.chatgpt.site) and choose **Continue as guest**.
+1. Open the [live website](https://ha-gamma-eight.vercel.app) and choose **Continue as guest**.
 2. Select an interface language, then add a house or load the labelled demo records.
 3. Enter the owner's name and monthly salary. Flat number and address are optional.
 4. On Home, select a house if you do not want to name it in every sentence. Select an entry date for historical records.
@@ -256,7 +233,7 @@ flowchart TD
 **Activity:** original input or recorded change, event identifier/type, timestamp, and associated entry/audio details. Typing drafts are recorded on input changes; Activities can show these drafts.
 
 - Guest diary data is kept locally in the current browser profile and origin. Clearing browser storage can remove it.
-- Localhost, GitHub Pages, and the separate ChatGPT Sites deployment have separate storage. Their diaries do not automatically transfer.
+- Localhost, GitHub Pages, and the Vercel deployment each have separate storage. Their diaries do not automatically transfer.
 - Guest and signed-in accounts use separate local namespaces. Signing in does not migrate guest records automatically.
 - Activities has no app edit/delete controls, but local browser storage is not tamper-proof.
 - With Supabase configured, new signed-in account activities and recordings can be backed up. Full diary synchronization and restore are not implemented.
@@ -290,7 +267,7 @@ Open `http://localhost:3000`. Choose guest access. Microphone use requires brows
 docker compose up --build
 ```
 
-The multi-stage build uses Node 20 Alpine, then nginx to serve the application on port 3000 with SPA fallback. Guest mode needs no credentials. Docker execution has not been verified in the authoring environment.
+The multi-stage build uses Node 20 Alpine, then nginx to serve the application on port 3000 with SPA fallback. Guest mode needs no credentials. The container has not yet been run end to end; `npm run build` and the nginx config were checked.
 
 ## Authentication and optional services
 
@@ -411,6 +388,10 @@ The following are **future work**, not claims about the current demo:
 - More accessible spoken onboarding and additional translated transaction summaries.
 
 ## Demo Viedo
+
+
+
+https://github.com/user-attachments/assets/2133826b-d6ec-4453-b4e9-c1fd6948aa29
 
 
 https://github.com/user-attachments/assets/566eaa34-4211-421d-874c-9a7295ccdaeb
