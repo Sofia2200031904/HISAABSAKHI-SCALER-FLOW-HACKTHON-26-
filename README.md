@@ -410,6 +410,15 @@ The following are **future work**, not claims about the current demo:
 - Production OTP configuration and end-to-end account security testing.
 - More accessible spoken onboarding and additional translated transaction summaries.
 
+## Demo Viedo
+
+
+https://github.com/user-attachments/assets/566eaa34-4211-421d-874c-9a7295ccdaeb
+
+
+
+
+[Click here live app] : [Click here live app] (https://ha-gamma-eight.vercel.app) 
 ## Author and rights
 
 **Challa Smile Sofia** · [GitHub: Sofia2200031904](https://github.com/Sofia2200031904)
